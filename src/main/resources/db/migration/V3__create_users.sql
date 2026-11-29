@@ -10,3 +10,7 @@ CREATE TABLE IF NOT EXISTS users (
     FOREIGN KEY (account_id) REFERENCES accounts (id) ON DELETE CASCADE,
     FOREIGN KEY (position_id) REFERENCES positions(id) ON DELETE SET NULL
     );
+
+INSERT INTO users ( account_id,position_id, full_name, personnel_number, date_of_birth)
+VALUES (1, 1, 'Иванов Иван Иванович', '00000001','1991-01-01'),
+       (2, 2, 'Пушкин Александр Сергеевич', '00000002','1799-06-06');

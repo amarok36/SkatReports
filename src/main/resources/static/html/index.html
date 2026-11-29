@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет исполнителя</title>
+    <link rel="stylesheet" href="/css/global_style.css">
+</head>
+<body>
+
+<div class="header">
+    <div class="logo-data">
+        <img src="/img/global_logo.png" alt="SkatReports - сервис сбора отчетности" class="logo">
+    </div>
+
+    <div class="account-data">
+        <div class="user-info">
+            <div class="name" id="userName">Загрузка...</div>
+            <div class="role" id="userRole"></div>
+        </div>
+        <button class="exit-btn" id="logoutBtn" type="button">Выйти</button>
+    </div>
+</div>
+
+<div class="main-menu">
+    <a href="#">Формы</a>
+    <a href="#">Статистика</a>
+    <a href="#">Настройка</a>
+</div>
+
+<div class="section-title">Формы</div>
+<div class="table-container">
+    <table>
+        <thead>
+        <tr>
+            <th>Наименование формы</th>
+            <th>Срок исполнения</th>
+            <th>Фактический срок сдачи</th>
+            <th>Статус</th>
+            <th>Проверяющий</th>
+            <th>Содержание отчета</th>
+        </tr>
+        </thead>
+        <tbody>
+
+        <tr>
+            <td>Тестовый отчет</td>
+            <td>31.12.2026</td>
+            <td>25.12.2026 12:28</td>
+            <td><span class="status-dot status-project"></span> черновик</td>
+            <td>Иванов А.А.</td>
+            <td style="text-align: left">Краткое содержание тестового отчета</td>
+        </tr>
+
+        </tbody>
+    </table>
+</div>
+
+<script src="/js/load_user_data.js"></script>
+</body>
+</html>

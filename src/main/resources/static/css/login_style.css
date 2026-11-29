@@ -1,7 +1,7 @@
 body {
     margin: 0;
     padding: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
     background-color: #ffffff;
     color: #333333;
     display: flex;
@@ -11,7 +11,7 @@ body {
     min-height: 100vh;
 }
 
-.header-top {
+.header {
     margin-top: 30px;
     text-align: center;
 }
@@ -117,5 +117,10 @@ body {
     margin-bottom: 30px;
     font-size: 14px;
     color: #333333;
+}
+.error-message {
+    text-align: center;
+    font-size: 12px;
+    color: #c0392b;
 }
 
