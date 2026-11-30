@@ -1,8 +1,7 @@
 async function loadUserInfo() {
     try {
-        const response = await fetch('/api/user/me', {
-            method: 'GET',
-            credentials: 'same-origin'
+        const response = await fetch('/api/v1/user/me', {
+            method: 'GET'
         });
 
         if (response.status === 401 || response.status === 403) {
@@ -48,9 +47,8 @@ async function loadUserInfo() {
 
 async function logout() {
     try {
-        await fetch('/api/auth/logout', {
-            method: 'POST',
-            credentials: 'same-origin'
+        await fetch('/api/v1/auth/logout', {
+            method: 'POST'
         });
     } catch (e) {
     }

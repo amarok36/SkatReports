@@ -34,11 +34,11 @@ public class SecurityConfig {
                                 "/js/**",
                                 "/img/**",
                                 "/login",
-                                "/api/auth/login"
+                                "/api/v1/auth/login"
                         ).permitAll()
                         .requestMatchers("/",
                                 "/html/index.html",
-                                "/api/**"
+                                "/api/v1/**"
                         ).authenticated()
                         .anyRequest().authenticated()
                 )
