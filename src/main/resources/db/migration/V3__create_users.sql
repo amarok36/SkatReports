@@ -12,5 +12,5 @@ CREATE TABLE IF NOT EXISTS users (
     );
 
 INSERT INTO users ( account_id,position_id, full_name, personnel_number, date_of_birth)
-VALUES (1, 1, 'Иванов Иван Иванович', '00000001','1991-01-01'),
-       (2, 2, 'Пушкин Александр Сергеевич', '00000002','1799-06-06');
+VALUES (1, 1, 'Петров Петр Петрович', '00000001','1991-01-01'),
+       (2, 2, 'Иванов Иван Иванович', '00000002','1991-07-31');
