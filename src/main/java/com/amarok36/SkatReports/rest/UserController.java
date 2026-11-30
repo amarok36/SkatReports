@@ -1,7 +1,6 @@
 package com.amarok36.SkatReports.rest;
 
 import com.amarok36.SkatReports.dto.UserDto;
-import com.amarok36.SkatReports.entity.User;
 import com.amarok36.SkatReports.service.UserService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
