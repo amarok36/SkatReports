@@ -4,12 +4,12 @@ const submitBtn = form.querySelector('.login-btn');
 
 function showError(text) {
     errorMessage.textContent = text;
-    errorMessage.style.display = 'block';
+    errorMessage.classList.add('visible');
 }
 
 function hideError() {
-    errorMessage.style.display = 'none';
     errorMessage.textContent = '';
+    errorMessage.classList.remove('visible');
 }
 
 function setLoading(isLoading) {
