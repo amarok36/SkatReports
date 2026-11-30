@@ -4,12 +4,12 @@ const submitBtn = form.querySelector('.login-btn');
 
 function showError(text) {
     errorMessage.textContent = text;
-    errorMessage.style.display = 'block';
+    errorMessage.classList.add('visible');
 }
 
 function hideError() {
-    errorMessage.style.display = 'none';
     errorMessage.textContent = '';
+    errorMessage.classList.remove('visible');
 }
 
 function setLoading(isLoading) {
@@ -46,10 +46,9 @@ form.addEventListener('submit', async (event) => {
     }
 
     try {
-        const response = await fetch('/api/auth/login', {
+        const response = await fetch('/api/v1/auth/login', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            credentials: 'same-origin',
             body: JSON.stringify({ login, password })
         });
 

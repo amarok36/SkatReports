@@ -26,19 +26,17 @@ public class UserDto {
     private String positionTitle;
 
     public static UserDto fromEntity(User user) {
-        Account account = user.getAccount();
-        Position position = user.getPosition();
 
         return UserDto.builder()
                 .id(user.getId())
-                .login(account.getLogin())
-                .role(account.getRole())
+                .login(user.getAccount().getLogin())
+                .role(user.getAccount().getRole())
                 .fullName(user.getFullName())
                 .personnelNumber(user.getPersonnelNumber())
                 .dateOfBirth(user.getDateOfBirth())
                 .isActive(user.getIsActive())
-                .positionId(position.getId())
-                .positionTitle(position.getTitle())
+                .positionId(user.getPosition().getId())
+                .positionTitle(user.getPosition().getTitle())
                 .build();
     }
 }
