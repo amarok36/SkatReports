@@ -1,6 +1,6 @@
 async function loadUserInfo() {
     try {
-        const response = await fetch('/api/v1/user/me', {
+        const response = await fetch('/api/v1/users/me', {
             method: 'GET'
         });
 
