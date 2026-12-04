@@ -2,7 +2,9 @@ package com.amarok36.SkatReports.service;
 
 import com.amarok36.SkatReports.dto.UserDto;
 import com.amarok36.SkatReports.entity.User;
+import com.amarok36.SkatReports.exception.UserNotFoundException;
 import com.amarok36.SkatReports.repository.UserRepository;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,13 +22,13 @@ public class UserService {
 
     public UserDto getByLogin(String login) {
         User user = userRepository.findByAccountLogin(login)
-                .orElseThrow(() -> new RuntimeException("Пользователь не найден: " + login));
+                .orElseThrow(() -> new UsernameNotFoundException("Пользователь " + login + " не найден"));
         return UserDto.fromEntity(user);
     }
 
     public UserDto getById(Long id) {
         User user = userRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Пользователь с id=" + id + " не найден"));
+                .orElseThrow(() -> new UserNotFoundException("Пользователь с id=" + id + " не найден"));
         return UserDto.fromEntity(user);
     }
 
