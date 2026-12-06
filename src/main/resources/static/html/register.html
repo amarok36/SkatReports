@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация исполнителя</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/login.css">
+    <link rel="stylesheet" href="../css/register.css">
+</head>
+<body>
+
+<div class="header">
+    <div class="logo-data">
+        <img src="../img/global_logo.png" alt="SkatReports - сервис сбора отчетности" class="logo">
+    </div>
+
+    <div class="account-data">
+        <button class="exit-btn" id="logoutBtn" type="button">Выйти</button>
+    </div>
+</div>
+
+<form id="loginForm" class="login-box" autocomplete="on">
+    <div class="login-header">Регистрация</div>
+
+    <div class="login-body">
+        <div class="form-row">
+            <label for="login">Логин</label>
+            <input type="text" id="login" name="login" required>
+        </div>
+        <div class="form-row">
+            <label for="password">Пароль</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        <div class="form-row">
+            <label for="retype_password">Повторите пароль</label>
+            <input type="password" id="retype_password" name="retype_password" required>
+        </div>
+        <div class="form-row">
+            <label for="full_name">Ф.И.О.</label>
+            <input type="text" id="full_name" name="full_name" required>
+        </div>
+        <div class="form-row">
+            <label for="date_of_birth">Дата рождения</label>
+            <input type="date" id="date_of_birth" name="date_of_birth" required>
+        </div>
+        <div class="form-row">
+            <label for="position">Должность</label>
+            <input type="text" id="position" name="position" required>
+        </div>
+
+        <div class="error-message" id="errorMessage"></div>
+    </div>
+
+    <div class="login-footer">
+        <button class="login-btn" type="submit">Зарегистрироваться</button>
+    </div>
+</form>
+
+<script src="../js/logout.js"></script>
+</body>
+</html>

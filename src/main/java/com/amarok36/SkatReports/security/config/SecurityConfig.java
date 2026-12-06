@@ -30,10 +30,12 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
                                 "/html/login.html",
+                                "/html/register.html",
                                 "/css/**",
                                 "/js/**",
                                 "/img/**",
                                 "/login",
+                                "/register",
                                 "/api/v1/auth/login"
                         ).permitAll()
                         .requestMatchers("/",
