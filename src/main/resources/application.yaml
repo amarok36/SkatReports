@@ -12,3 +12,7 @@ spring:
     locations: classpath:db/migration
     default-schema: public
     schemas: public
+
+jwt:
+  secret: Zx8Kp2Qw9nR4tY7vB1cF6hJ3mL5sN0aD8gU2eW9iX4oP7rT1yV6bQ3nM5kH0jC8fA2dG9sL4wE7uR1iO6pK3nB8vX5zQ
+  expiration-ms: 86400000 # 24 часа
