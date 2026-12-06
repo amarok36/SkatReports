@@ -3,11 +3,13 @@ package com.amarok36.SkatReports.rest;
 import com.amarok36.SkatReports.entity.User;
 import com.amarok36.SkatReports.repository.UserRepository;
 import com.amarok36.SkatReports.security.jwt.JwtService;
-import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -19,6 +21,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -30,19 +33,25 @@ public class AuthController {
 
     private static final String JWT_COOKIE_NAME = "jwt-token";
 
-    // время жизни куки в секундах
-    private static final int COOKIE_MAX_AGE_SECONDS = 24 * 60 * 60; // 24 часа
-
     private final AuthenticationManager authenticationManager;
     private final JwtService jwtService;
     private final UserRepository userRepository;
 
+
+    private final long jwtExpirationMs;
+
+    private final boolean cookieSecure;
+
     public AuthController(AuthenticationManager authenticationManager,
                           JwtService jwtService,
-                          UserRepository userRepository) {
+                          UserRepository userRepository,
+                          @Value("${jwt.expiration-ms}") long jwtExpirationMs,
+                          @Value("${jwt.cookie-secure:true}") boolean cookieSecure) {
         this.authenticationManager = authenticationManager;
         this.jwtService = jwtService;
         this.userRepository = userRepository;
+        this.jwtExpirationMs = jwtExpirationMs;
+        this.cookieSecure = cookieSecure;
     }
 
     @PostMapping("/login")
@@ -62,7 +71,7 @@ public class AuthController {
                     new UsernamePasswordAuthenticationToken(login.trim(), password)
             );
         } catch (AuthenticationException e) {
-            log.warn("Неудачная попытка входа '{}': {}", login, e.getMessage());
+            log.warn("Неудачная попытка входа: {}", e.getClass().getSimpleName());
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                     .body(Map.of("error", "Неверный логин или пароль"));
         }
@@ -78,7 +87,7 @@ public class AuthController {
         }
 
         String token = jwtService.generateToken(authentication.getName(), extraClaims);
-        response.addCookie(buildJwtCookie(token, COOKIE_MAX_AGE_SECONDS));
+        response.addHeader(HttpHeaders.SET_COOKIE, buildJwtCookie(token, jwtExpirationMs).toString());
 
         log.info("Пользователь '{}' успешно залогинился", authentication.getName());
 
@@ -87,16 +96,17 @@ public class AuthController {
 
     @PostMapping("/logout")
     public ResponseEntity<Map<String, String>> logout(HttpServletResponse response) {
-        response.addCookie(buildJwtCookie("", 0));
+        response.addHeader(HttpHeaders.SET_COOKIE, buildJwtCookie("", 0).toString());
         return ResponseEntity.ok(Map.of("status", "ok"));
     }
 
-    private Cookie buildJwtCookie(String value, int maxAge) {
-        Cookie cookie = new Cookie(JWT_COOKIE_NAME, value);
-        cookie.setHttpOnly(true);
-        cookie.setSecure(true);
-        cookie.setPath("/");
-        cookie.setMaxAge(maxAge);
-        return cookie;
+    private ResponseCookie buildJwtCookie(String value, long maxAgeMs) {
+        return ResponseCookie.from(JWT_COOKIE_NAME, value)
+                .httpOnly(true)
+                .secure(cookieSecure)
+                .path("/")
+                .sameSite("Strict")
+                .maxAge(Duration.ofMillis(Math.max(maxAgeMs, 0)))
+                .build();
     }
 }
