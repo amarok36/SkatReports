@@ -1,0 +1,22 @@
+body {
+    min-height: 100vh;
+    align-items: initial;
+    justify-content: initial;
+}
+
+.header {
+    margin-top: 0;
+}
+
+.login-box {
+    margin: auto;
+    width: 500px;
+}
+
+.form-row label {
+    width: 120px;
+}
+
+.form-row input {
+    max-width: 300px;
+}
