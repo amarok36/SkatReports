@@ -1,8 +1,8 @@
 CREATE TABLE IF NOT EXISTS accounts (
     id BIGSERIAL PRIMARY KEY,
-    login VARCHAR(50) UNIQUE NOT NULL,
-    password VARCHAR(120) NOT NULL,
-    role VARCHAR(20) NOT NULL
+    login VARCHAR(64) UNIQUE NOT NULL,
+    password VARCHAR(128) NOT NULL,
+    role VARCHAR(16) NOT NULL
     );
 
 INSERT INTO accounts (login, password, role)

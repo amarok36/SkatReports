@@ -20,33 +20,39 @@
     </div>
 </div>
 
-<form id="loginForm" class="login-box" autocomplete="on">
+<form id="registerForm" class="login-box" autocomplete="off">
     <div class="login-header">Регистрация</div>
 
     <div class="login-body">
         <div class="form-row">
             <label for="login">Логин</label>
-            <input type="text" id="login" name="login" required>
+            <input type="text" id="login" name="login" required maxlength="64">
         </div>
         <div class="form-row">
             <label for="password">Пароль</label>
-            <input type="password" id="password" name="password" required>
+            <input type="password" id="password" name="password" required maxlength="128">
         </div>
         <div class="form-row">
             <label for="retype_password">Повторите пароль</label>
-            <input type="password" id="retype_password" name="retype_password" required>
+            <input type="password" id="retype_password" name="retype_password" required maxlength="128">
         </div>
         <div class="form-row">
             <label for="full_name">Ф.И.О.</label>
-            <input type="text" id="full_name" name="full_name" required>
+            <input type="text" id="full_name" name="full_name" required maxlength="256">
         </div>
         <div class="form-row">
             <label for="date_of_birth">Дата рождения</label>
             <input type="date" id="date_of_birth" name="date_of_birth" required>
         </div>
         <div class="form-row">
-            <label for="position">Должность</label>
-            <input type="text" id="position" name="position" required>
+            <label for="position_id">Должность</label>
+            <select id="position_id" name="position_id" required>
+                <option value="" disabled selected>выберите должность</option>
+            </select>
+        </div>
+        <div class="form-row">
+            <label for="personnel_number">Табельный номер</label>
+            <input type="text" id="personnel_number" name="personnel_number" required maxlength="32">
         </div>
 
         <div class="error-message" id="errorMessage"></div>
@@ -58,5 +64,6 @@
 </form>
 
 <script src="../js/logout.js"></script>
+<script src="../js/register-form.js"></script>
 </body>
 </html>

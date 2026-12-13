@@ -36,7 +36,9 @@ public class SecurityConfig {
                                 "/img/**",
                                 "/login",
                                 "/register",
-                                "/api/v1/auth/login"
+                                "/api/v1/auth/login",
+                                "/api/v1/auth/register",
+                                "/api/v1/positions"
                         ).permitAll()
                         .requestMatchers("/",
                                 "/html/index.html",

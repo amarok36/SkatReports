@@ -1,7 +1,5 @@
 package com.amarok36.SkatReports.dto;
 
-import com.amarok36.SkatReports.entity.Account;
-import com.amarok36.SkatReports.entity.Position;
 import com.amarok36.SkatReports.entity.User;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
