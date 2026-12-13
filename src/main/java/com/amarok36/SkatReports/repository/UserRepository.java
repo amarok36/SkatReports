@@ -10,4 +10,5 @@ import java.util.Optional;
 public interface UserRepository extends JpaRepository<User, Long> {
     Optional<User> findByAccountLogin(String login);
 
+    Optional<User> findByPersonnelNumber(String personnelNumber);
 }
