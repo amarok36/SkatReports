@@ -1,4 +1,4 @@
-package com.amarok36.SkatReports.security;
+package com.amarok36.SkatReports.service;
 
 import com.amarok36.SkatReports.entity.Account;
 import com.amarok36.SkatReports.repository.AccountRepository;

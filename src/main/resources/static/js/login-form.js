@@ -2,33 +2,14 @@ const form = document.getElementById('loginForm');
 const errorMessage = document.getElementById('errorMessage');
 const submitBtn = form.querySelector('.login-btn');
 
-function showError(text) {
-    errorMessage.textContent = text;
-    errorMessage.classList.add('visible');
-}
+const login = document.getElementById('login');
+const password = document.getElementById('password');
 
-function hideError() {
-    errorMessage.textContent = '';
-    errorMessage.classList.remove('visible');
-}
+login.addEventListener('keydown', (e) => inputNumLat(e));
+password.addEventListener('keydown', (e) => inputNumLat(e));
 
 function setLoading(isLoading) {
     submitBtn.disabled = isLoading;
-}
-
-async function readErrorBody(response) {
-    try {
-        const contentType = response.headers.get('Content-Type') || '';
-        if (contentType.includes('application/json')) {
-            const body = await response.json();
-            if (body && typeof body.error === 'string' && body.error.trim() !== '') {
-                return body.error;
-            }
-        }
-    } catch (_) {
-
-    }
-    return null;
 }
 
 form.addEventListener('submit', async (event) => {
@@ -36,10 +17,12 @@ form.addEventListener('submit', async (event) => {
     hideError();
     setLoading(true);
 
-    const login = document.getElementById('login').value.trim();
-    const password = document.getElementById('password').value;
+    const userData = {
+        login: login.value.trim(),
+        password: password.value.trim(),
+    };
 
-    if (!login || !password) {
+    if (!userData.login || !userData.password) {
         showError('Введите логин и пароль');
         setLoading(false);
         return;
@@ -49,7 +32,7 @@ form.addEventListener('submit', async (event) => {
         const response = await fetch('/api/v1/auth/login', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ login, password })
+            body: JSON.stringify(userData)
         });
 
         if (response.ok) {
