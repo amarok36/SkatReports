@@ -13,6 +13,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
+
 @Service
 public class RegisterService {
 
@@ -43,6 +45,10 @@ public class RegisterService {
 
         if (!request.getPassword().equals(request.getRetypePassword())) {
             throw new RegisterException("Пароли не совпадают");
+        }
+
+        if (request.getDateOfBirth().plusYears(16).isAfter(LocalDate.now())) {
+            throw new RegisterException("Возраст должен быть не меньше 16 лет");
         }
 
         if (userRepository.findByPersonnelNumber(request.getPersonnelNumber().trim()).isPresent()) {
