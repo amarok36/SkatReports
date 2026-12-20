@@ -1,9 +1,6 @@
 package com.amarok36.SkatReports.dto;
 
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.PastOrPresent;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -31,13 +28,14 @@ public class RegisterRequest {
     private String fullName;
 
     @NotNull(message = "Дата рождения обязательна")
-    @PastOrPresent(message = "Дата рождения не может быть в будущем")
+    @Past(message = "Дата рождения не может быть сегодняшней или будущей")
     private LocalDate dateOfBirth;
 
     @NotNull(message = "Должность обязательна")
     private Long positionId;
 
     @NotBlank(message = "Табельный номер обязателен")
+    @Pattern(regexp = "^(?=.*\\d).+$", message = "Табельный номер должен содержать хотя бы одну цифру")
     @Size(max = 32, message = "Табельный номер слишком длинный")
     private String personnelNumber;
 }

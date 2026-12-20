@@ -21,7 +21,7 @@ async function loadUserInfo() {
 
         if (data.fullName) {
             nameEl.textContent = data.login
-                ? `${data.fullName} (${data.login})`
+                ? `${data.fullName} (${data.personnelNumber})`
                 : data.fullName;
         } else {
             nameEl.textContent = data.login || 'Пользователь';
