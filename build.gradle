@@ -28,6 +28,8 @@ dependencies {
 	runtimeOnly 'org.postgresql:postgresql'
 	annotationProcessor 'org.projectlombok:lombok'
 
+	implementation "org.springdoc:springdoc-openapi-starter-webmvc-ui:$openAPIVersion"
+
 	implementation "io.jsonwebtoken:jjwt-api:$jsonWebTokenVersion"
 	runtimeOnly "io.jsonwebtoken:jjwt-impl:$jsonWebTokenVersion"
 	runtimeOnly "io.jsonwebtoken:jjwt-jackson:$jsonWebTokenVersion"
