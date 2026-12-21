@@ -63,5 +63,4 @@ public class AuthService {
 
         return jwtService.generateToken(authentication.getName(), extraClaims);
     }
-
 }
