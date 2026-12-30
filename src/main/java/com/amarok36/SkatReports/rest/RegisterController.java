@@ -30,8 +30,8 @@ public class RegisterController {
     public ResponseEntity<Map<String, Object>> register(@RequestBody @Valid RegisterRequest request) {
         UserDto created = registerService.register(request);
 
-        log.info("Пользователь {} зарегистрирован", created.getLogin());
+        log.info("Пользователь {} зарегистрирован", created.login());
 
-        return ResponseEntity.ok(Map.of("message", "Пользователь " + created.getLogin() + " зарегистрирован"));
+        return ResponseEntity.ok(Map.of("message", "Пользователь " + created.login() + " зарегистрирован"));
     }
 }
