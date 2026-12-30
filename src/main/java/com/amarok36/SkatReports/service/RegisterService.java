@@ -39,40 +39,54 @@ public class RegisterService {
     @Transactional
     public UserDto register(RegisterRequest request) {
 
-        if (accountRepository.findByLogin(request.getLogin().trim()).isPresent()) {
+        if (accountRepository.findByLogin(request.login().trim()).isPresent()) {
             throw new RegisterException("Логин уже занят");
         }
 
-        if (!request.getPassword().equals(request.getRetypePassword())) {
+        if (!request.password().equals(request.retypePassword())) {
             throw new RegisterException("Пароли не совпадают");
         }
 
-        if (request.getDateOfBirth().plusYears(16).isAfter(LocalDate.now())) {
+        if (request.dateOfBirth().plusYears(16).isAfter(LocalDate.now())) {
             throw new RegisterException("Возраст должен быть не меньше 16 лет");
         }
 
-        if (userRepository.findByPersonnelNumber(request.getPersonnelNumber().trim()).isPresent()) {
+        if (userRepository.findByPersonnelNumber(request.personnelNumber().trim()).isPresent()) {
             throw new RegisterException("Табельный номер уже занят");
         }
 
         Account account = new Account();
-        account.setLogin(request.getLogin().trim());
-        account.setPassword(passwordEncoder.encode(request.getPassword()));
+        account.setLogin(request.login().trim());
+        account.setPassword(passwordEncoder.encode(request.password()));
         account.setRole(DEFAULT_ROLE);
         account = accountRepository.save(account);
 
-        Position position = positionRepository.findById(request.getPositionId())
+        Position position = positionRepository.findById(request.positionId())
                 .orElseThrow(() -> new RegisterException("Должность не найдена"));
 
         User user = new User();
         user.setAccount(account);
         user.setPosition(position);
-        user.setFullName(request.getFullName().trim());
-        user.setPersonnelNumber(request.getPersonnelNumber().trim());
-        user.setDateOfBirth(request.getDateOfBirth());
+        user.setFullName(request.fullName().trim());
+        user.setPersonnelNumber(request.personnelNumber().trim());
+        user.setDateOfBirth(request.dateOfBirth());
         user.setIsActive(true);
         user = userRepository.save(user);
 
-        return UserDto.fromEntity(user);
+        return toDto(user);
+    }
+
+    private UserDto toDto(User user) {
+        return new UserDto(
+                user.getId(),
+                user.getAccount().getLogin(),
+                user.getAccount().getRole(),
+                user.getFullName(),
+                user.getPersonnelNumber(),
+                user.getDateOfBirth(),
+                user.getIsActive(),
+                user.getPosition().getId(),
+                user.getPosition().getTitle()
+        );
     }
 }

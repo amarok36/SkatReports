@@ -37,8 +37,8 @@ public class AuthService {
 
     @Transactional(readOnly = true)
     public String login(LoginRequest request) {
-        String login = request.getLogin().trim();
-        String password = request.getPassword().trim();
+        String login = request.login().trim();
+        String password = request.password().trim();
 
         Authentication authentication;
 

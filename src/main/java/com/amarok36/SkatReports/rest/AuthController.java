@@ -44,7 +44,7 @@ public class AuthController {
         String token = authService.login(request);
         response.addHeader(HttpHeaders.SET_COOKIE, buildJwtCookie(token, jwtExpirationMs).toString());
 
-        log.info("Пользователь '{}' успешно залогинился", request.getLogin());
+        log.info("Пользователь '{}' успешно залогинился", request.login());
         return ResponseEntity.ok(Map.of("status", "ok"));
     }
 

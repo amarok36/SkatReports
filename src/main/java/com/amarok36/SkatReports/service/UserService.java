@@ -23,18 +23,32 @@ public class UserService {
     public UserDto getByLogin(String login) {
         User user = userRepository.findByAccountLogin(login)
                 .orElseThrow(() -> new UsernameNotFoundException("Пользователь " + login + " не найден"));
-        return UserDto.fromEntity(user);
+        return toDto(user);
     }
 
     public UserDto getById(Long id) {
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new UserNotFoundException("Пользователь с id=" + id + " не найден"));
-        return UserDto.fromEntity(user);
+        return toDto(user);
     }
 
     public List<UserDto> getAll() {
         return userRepository.findAll().stream()
-                .map(UserDto::fromEntity)
+                .map(this::toDto)
                 .toList();
+    }
+
+    private UserDto toDto(User user) {
+        return new UserDto(
+                user.getId(),
+                user.getAccount().getLogin(),
+                user.getAccount().getRole(),
+                user.getFullName(),
+                user.getPersonnelNumber(),
+                user.getDateOfBirth(),
+                user.getIsActive(),
+                user.getPosition().getId(),
+                user.getPosition().getTitle()
+        );
     }
 }
