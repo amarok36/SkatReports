@@ -44,7 +44,12 @@ public class SecurityConfig {
                                 "/api/v1/auth/register",
                                 "/api/v1/positions"
                         ).permitAll()
-                        .requestMatchers("/",
+                        .requestMatchers(
+                                "/html/admin.html",
+                                "/admin"
+                        ).hasRole("ADMIN")
+                        .requestMatchers(
+                                "/",
                                 "/html/index.html",
                                 "/api/v1/**"
                         ).authenticated()

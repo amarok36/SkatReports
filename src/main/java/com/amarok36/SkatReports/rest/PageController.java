@@ -16,6 +16,11 @@ public class PageController {
         return "forward:/html/register.html";
     }
 
+    @GetMapping("/admin")
+    public String admin() {
+        return "forward:/html/admin.html";
+    }
+
     @GetMapping("/")
     public String root() {
         return "forward:/html/index.html";
