@@ -31,12 +31,28 @@ form.addEventListener('submit', async (event) => {
     try {
         const response = await fetch('/api/v1/auth/login', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: {'Content-Type': 'application/json'},
             body: JSON.stringify(userData)
         });
 
         if (response.ok) {
-            window.location.href = '/html/index.html';
+            try {
+                const meResponse = await fetch('/api/v1/users/me', {method: 'GET'});
+
+                if (meResponse.ok) {
+                    const user = await meResponse.json();
+
+                    if (user.role === 'ADMIN') {
+                        window.location.href = '/html/admin.html';
+                    } else {
+                        window.location.href = '/html/index.html';
+                    }
+                    return;
+                }
+            } catch (e) {
+                console.error('Не удалось определить роль пользователя:', e);
+            }
+            window.location.href = '/html/login.html';
             return;
         }
 

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Типы отчетов</title>
+    <link rel="stylesheet" href="../css/global.css">
+</head>
+<body>
+
+<div class="header">
+    <div class="logo-data">
+        <img src="../img/global_logo.png" alt="SkatReports - сервис сбора отчетности" class="logo">
+    </div>
+
+    <div class="account-data">
+        <div class="user-info">
+            <div class="name" id="userName">Загрузка...</div>
+            <div class="role" id="userRole"></div>
+        </div>
+        <button class="exit-btn" id="logoutBtn" type="button">Выйти</button>
+    </div>
+</div>
+
+<div class="main-menu">
+    <a href="/admin">Формы</a>
+    <a href="#">Типы отчетов</a>
+    <a href="#">Статистика</a>
+    <a href="#">Настройка</a>
+</div>
+
+<div class="section-title">Типы отчетов</div>
+<div class="actions-bar">
+    <a href="#" class="serv-btn">Добавить</a>
+</div>
+
+<div class="table-container">
+    <table>
+        <thead>
+        <tr></tr>
+        </thead>
+        <tbody id="templatesBody">
+        </tbody>
+    </table>
+</div>
+
+<script src="/js/user-header.js"></script>
+<script src="/js/logout.js"></script>
+<script src="/js/report-templates.js"></script>
+</body>
+</html>

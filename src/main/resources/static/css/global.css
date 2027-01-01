@@ -82,6 +82,26 @@ body {
     background-color: #9db8d0;
 }
 
+.serv-btn {
+    display: inline-block;
+    background-color: #4a7ebb;
+    color: #fff;
+    text-decoration: none;
+    padding: 6px 14px;
+    border: 1px solid #3a6ea8;
+    border-radius: 2px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.serv:hover {
+    background-color: #3a6ea8;
+}
+
+.serv:active {
+    background-color: #2f5a8a;
+}
+
 .main-menu {
     background-color: #4a7ebb;
     display: flex;
@@ -98,6 +118,10 @@ body {
 
 .main-menu a:hover {
     background-color: #3a6ea8;
+}
+
+.actions-bar {
+    padding: 5px 15px 10px 15px;
 }
 
 .section-title {
@@ -140,11 +164,3 @@ th:nth-child(4), td:nth-child(4) { text-align: center; width: 10%; }
 th:nth-child(5), td:nth-child(5) { text-align: center; width: 10%; }
 th:nth-child(6), td:nth-child(6) { text-align: left; width: 35%; }
 
-.status-dot {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    margin-right: 5px;
-    vertical-align: middle;
-}
