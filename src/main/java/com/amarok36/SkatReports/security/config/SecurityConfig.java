@@ -46,11 +46,15 @@ public class SecurityConfig {
                         ).permitAll()
                         .requestMatchers(
                                 "/html/admin.html",
-                                "/admin"
+                                "/admin",
+                                "/html/report_templates.html",
+                                "/report_templates" // перенести в папку serv и сделать доступ на папку
                         ).hasRole("ADMIN")
                         .requestMatchers(
                                 "/",
-                                "/html/index.html",
+                                "/html/index.html"
+                        ).hasRole("USER")
+                        .requestMatchers(
                                 "/api/v1/**"
                         ).authenticated()
                         .anyRequest().authenticated()
